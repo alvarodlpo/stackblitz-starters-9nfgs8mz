@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadro de Mando · SMI vs. Poder Adquisitivo (España, 2015-2025)</title>
+<style>
+  :root{
+    --ink:#1c2430;
+    --ink-soft:#5b6472;
+    --paper:#f7f5f0;
+    --panel:#ffffff;
+    --line:#e2ded3;
+    --orange:#e36414;
+    --teal:#1b998b;
+    --teal-deep:#116358;
+    --accent-wash:#fbeee0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Iowan Old Style','Georgia',serif;
+    line-height:1.5;
+  }
+  .util{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  header{
+    padding:64px 8vw 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--teal-deep);
+    font-weight:600;
+    margin:0 0 18px;
+  }
+  h1{
+    font-size:clamp(2rem,4.2vw,3.4rem);
+    line-height:1.06;
+    margin:0 0 20px;
+    max-width:18ch;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--orange);
+  }
+  .dek{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    max-width:60ch;
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    margin:0 0 8px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-top:34px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .meta-item{
+    border-left:2px solid var(--orange);
+    padding-left:12px;
+  }
+  .meta-item .num{
+    font-family:Georgia,serif;
+    font-size:1.7rem;
+    font-weight:700;
+    display:block;
+    line-height:1;
+    color:var(--ink);
+  }
+  .meta-item .lab{
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+  main{
+    padding:10px 8vw 40px;
+  }
+  .section{
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:20px;
+    align-items:start;
+    margin-bottom:26px;
+  }
+  .tag{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.78rem;
+    font-weight:700;
+    color:var(--paper);
+    background:var(--teal-deep);
+    width:46px;height:46px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .section h2{
+    font-size:clamp(1.35rem,2.4vw,1.9rem);
+    margin:4px 0 10px;
+    font-weight:600;
+  }
+  .section p.desc{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink-soft);
+    max-width:72ch;
+    font-size:.98rem;
+    margin:0;
+  }
+  .chart-frame{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .chart-frame iframe{
+    width:100%;
+    border:0;
+    display:block;
+  }
+  .callout{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    margin-top:18px;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    border-left:2px solid var(--line);
+    padding-left:14px;
+  }
+  .callout strong{color:var(--orange);}
+  footer{
+    padding:40px 8vw 64px;
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    border-top:1px solid var(--line);
+  }
+  footer a{color:var(--teal-deep);}
+  @media (max-width:640px){
+    header{padding:48px 6vw 30px;}
+    main{padding:0 6vw 20px;}
+    .section-head{grid-template-columns:44px 1fr;}
+    .tag{width:36px;height:36px;font-size:.68rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Trabajo práctico · Visualización de datos · 08MBID</p>
+  <h1>¿Ha mejorado el poder adquisitivo con la subida del <em>SMI</em>? España, 2015&ndash;2025</h1>
+  <p class="dek">Cuatro piezas gráficas, construidas en Google Sheets a partir de fuentes oficiales (BOE, INE, Ministerio de Trabajo), para leer la evolución del Salario Mínimo Interprofesional frente a la inflación y su reparto territorial.</p>
+  <div class="meta-row">
+    <div class="meta-item"><span class="num">+61%</span><span class="lab">Incremento nominal del SMI, 2015-2025</span></div>
+    <div class="meta-item"><span class="num">11</span><span class="lab">Años de series comparadas</span></div>
+    <div class="meta-item"><span class="num">17</span><span class="lab">Comunidades autónomas analizadas</span></div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" id="evolucion">
+    <div class="section-head">
+      <div class="tag util">01</div>
+      <div>
+        <h2>Evolución del SMI: subida nominal frente a poder adquisitivo real</h2>
+        <p class="desc">La línea naranja muestra la subida oficial año a año. La línea verde-azulada la deflacta con el IPC, para ver qué parte de esa subida se la ha comido la inflación.</p>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <iframe width="100%" height="475" seamless frameborder="0" scrolling="no"
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQhRfTzuOmr4zSoZnuejk1zJMtNvlTnV7dTX6CHbsnJ__MmWlbNF_CopgxWpCrktoPNGQlkGw-ITYg8/pubchart?oid=937865633&amp;format=interactive"></iframe>
+    </div>
+    <p class="callout">Fuente: <strong>BOE</strong> (Reales Decretos del SMI) e <strong>INE</strong> (IPC interanual, diciembre de cada año).</p>
+  </section>
+
+  <section class="section" id="ipc">
+    <div class="section-head">
+      <div class="tag util">02</div>
+      <div>
+        <h2>Incremento anual del SMI frente a la inflación (IPC)</h2>
+        <p class="desc">Comparativa columna a columna del porcentaje de subida del SMI y el IPC interanual de cada año. Cuando la columna del IPC supera a la del SMI, ese año hubo pérdida de poder adquisitivo.</p>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <iframe width="100%" height="475" seamless frameborder="0" scrolling="no"
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTnqeErNZVJ7jjk-TOuwRVX6adDUun8iNpQjVOPndq8Q5QeKHVxnwzFyexnm4SyZ_ELVgzOqwLKuuVP/pubchart?oid=440428667&amp;format=interactive"></iframe>
+    </div>
+    <p class="callout">Fuente: <strong>BOE</strong> e <strong>INE</strong>, IPC interanual de diciembre.</p>
+  </section>
+
+  <section class="section" id="territorial">
+    <div class="section-head">
+      <div class="tag util">03</div>
+      <div>
+        <h2>Peso del SMI por Comunidad Autónoma (% sobre la media nacional)</h2>
+        <p class="desc">A igual SMI, su peso relativo no es el mismo en todo el territorio. Esta pieza sitúa el salario medio de cada comunidad respecto a la media nacional, para ver dónde el SMI tira con más fuerza de la masa salarial.</p>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <iframe width="100%" height="634" seamless frameborder="0" scrolling="no"
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vR7krcToJqyceo4X1qaRSwTvM6mWJKY-fUWeC98Zd17B8zX5vRvuPIuEekZq4Ko0Xf-4jMqKoqthwxF/pubchart?oid=123187660&amp;format=interactive"></iframe>
+    </div>
+    <p class="callout">Fuente: <strong>INE</strong>, Encuesta Anual de Estructura Salarial (2024). Representado como gráfico de barras: Google Sheets no dispone de mapa coroplético nativo por comunidades autónomas.</p>
+  </section>
+
+  <section class="section" id="ranking">
+    <div class="section-head">
+      <div class="tag util">04</div>
+      <div>
+        <h2>Ranking de salario medio anual por Comunidad Autónoma</h2>
+        <p class="desc">Ordenadas de mayor a menor salario medio, 2024. La distancia entre la primera y la última barra da una medida directa de la desigualdad territorial.</p>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <iframe width="100%" height="634" seamless frameborder="0" scrolling="no"
+        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRFGeCTOkg0xludJW9dcHRhaBi93L-qaVj7vRGo5remNLVHZniMW3wGBMdfMtjvD23N-JmpzduFCWQD/pubchart?oid=1800840125&amp;format=interactive"></iframe>
+    </div>
+    <p class="callout">Fuente: <strong>INE</strong>, Encuesta Anual de Estructura Salarial (2024).</p>
+  </section>
+
+</main>
+
+<footer>
+  <span>Trabajo Práctico de Visualización de Datos · 08MBID, Universidad Internacional de Valencia</span>
+  <span>Gráficos construidos y publicados en <a href="https://www.google.com/sheets/about/" target="_blank" rel="noopener">Google Sheets</a></span>
+</footer>
+
+</body>
+</html>
